@@ -1,0 +1,16 @@
+---
+- hosts: node01
+  become: true
+  roles:
+    - roles/package
+---
+# tasks file for nginx
+- name: Install Nginx
+  ansible.builtin.package:
+    name: nginx 
+    state: latest
+- name: Start Nginx Service
+  ansible.builtin.service:
+    name: nginx 
+    state: started
+
