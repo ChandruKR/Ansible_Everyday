@@ -1,0 +1,25 @@
+
+
+ansible-galaxy install geerlingguy.nodejs -p /home/bob/playbooks/roles
+
+ansible-galaxy init role_name
+
+ANSIBLE_HOST_KEY_CHECKING=False ansible-playbook -i inventory role.yml -e "gather_facts=false"
+
+ansible-inventory -i inventory --list
+
+ansible-playbook -i inventory play.yml --check --syntax-check --diff
+
+ansible-config list view show
+
+ansible-doc -l
+
+ansible all -i inventory -m ping
+
+ansible all -i inventory -m command -a "uptime"
+
+ansible all -i inventory -m copy -a "src=/tmp/file.txt dest=/opt/file.txt"
+
+ansible all -i inventory -m yum -a "name=nginx state=present" --become
+
+ansible all -i inventory -m service -a "name=nginx state=started" --become
