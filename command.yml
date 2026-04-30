@@ -1,0 +1,17 @@
+---
+- name: "Execute a command on localhost"
+  hosts: localhost
+  connection: local
+  tasks:
+    - name: 'Execute a command'
+      command: cat /etc/resolv.conf
+==== copy.yml ====
+- name: "Copy file" 
+  hosts: all 
+  become: yes 
+  tasks: 
+    - name: "Copy files to nodes" 
+      copy: 
+        src: /usr/src/blog/index.html 
+        dest: /opt/blog
+        remote_src: yes

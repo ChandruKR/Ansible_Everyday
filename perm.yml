@@ -1,0 +1,25 @@
+---
+- name: "Create Files sand assign permissions"
+  hosts: node01
+  become: yes
+  tasks:
+    - name: "Create a file"
+      file:
+        path: /opt/news/blog.txt
+        state: touch
+        group: sam
+      tags: skip
+
+
+
+
+
+- name: "Create Files sand assign permissions"
+  hosts: node02
+  become: yes
+  tasks:
+    - name: "Create a file on node02"
+      file:
+        path: /opt/news/story.txt
+        state: touch
+        owner: sam

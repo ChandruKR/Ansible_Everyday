@@ -1,0 +1,10 @@
+---
+
+- name: "Content file"
+  hosts: node01
+  become: yes
+  tasks:
+    - name: "Create and update a file"
+      copy:
+        dest: /opt/file.txt
+        content: "This file is created by Ansible!"
